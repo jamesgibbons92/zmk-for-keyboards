@@ -103,8 +103,9 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5) RC(4,6) RC(3,6) RC(3,7) 
         segment-remap;
         com-invdir;
         com-sequential;
-        // inversion-on lights nearly every pixel (black text on white) and
-        // multiplies OLED current draw; leave it off for battery life.
+        // Required: with ZMK's 1-bit LVGL output this gives white-on-black.
+        // Removing it lights nearly every pixel (worse for battery).
+        inversion-on;
         prechargep = <0x22>;
     };
 };
