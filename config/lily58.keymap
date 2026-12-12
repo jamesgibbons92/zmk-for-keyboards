@@ -1,22 +1,23 @@
 /*
- * Copyright (c) 2020 The ZMK Contributors
+ * Lily58 keymap
  *
- * SPDX-License-Identifier: MIT
+ * Layers: 0 = default, 1 = lower (hold LOWER), 2 = raise (hold RAISE).
+ * Layers 3-7 are empty slots that ZMK Studio can use for new layers.
+ *
+ * Note: if you edit the keymap in ZMK Studio, Studio's saved copy takes
+ * priority over this file until you flash settings_reset.
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/rgb.h>
 
 / {
-    // Activate ADJUST layer by pressing raise and lower
-
+    // Holding LOWER + RAISE together activates layer 3 (currently empty).
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
-        adjust_layer {
+        tri_layer {
             if-layers = <1 2>;
             then-layer = <3>;
         };
@@ -26,12 +27,13 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            // ------------------------------------------------------------------------------------------------------------
-            // |  ESC  |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |   `   |
-            // |  TAB  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   |   -   |
-            // |  CTRL |  A  |  S  |  D   |  F   |  G   |                   |  H   |  J    |  K    |  L   |   ;   |   '   |
-            // | SHIFT |  Z  |  X  |  C   |  V   |  B   |  MUTE  |  |RGB_TOG|  N   |  M    |  ,    |  .   |   /   | SHIFT |
-            //                     | ALT  | GUI  | LOWER|  SPACE |  | ENTER | RAISE| BSPC  | GUI   |
+            // -----------------------------------------------------------------------------------------------
+            // |  ESC  |  1  |  2  |  3  |  4  |  5  |                     |  6  |  7  |  8  |  9  |  0  |  `  |
+            // |  TAB  |  Q  |  W  |  E  |  R  |  T  |                     |  Y  |  U  |  I  |  O  |  P  |  -  |
+            // | SHIFT |  A  |  S  |  D  |  F  |  G  |                     |  H  |  J  |  K  |  L  |  ;  |  '  |
+            // | CTRL  |  Z  |  X  |  C  |  V  |  B  |  \|   |   |  MUTE  |  N  |  M  |  ,  |  .  |  /  | DEL |
+            //                   | ALT | GUI |LOWER| SPACE |   | ENTER  |RAISE|BSPC | GUI |
+            // Encoders: both adjust volume (encoder press = the \| and MUTE keys above).
 
             bindings = <
 &kp ESC         &kp N1  &kp N2  &kp N3    &kp N4    &kp N5                           &kp N6  &kp N7    &kp N8     &kp N9   &kp N0    &kp GRAVE
@@ -47,51 +49,51 @@
         };
 
         lower_layer {
-            // ------------------------------------------------------------------------------------------------------------
-            // | BTCLR | BT1 | BT2 |  BT3 |  BT4 |  BT5 |                   |      |       |       |      |       |       |
-            // |  F1   |  F2 |  F3 |  F4  |  F5  |  F6  |                   |  F7  |  F8   |  F9   |  F10 |  F11  |  F12  |
-            // |   `   |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |   ~   |
-            // |EXTPWR |     |     |      |      |      |        |  |       |      |  _    |  +    |  {   |   }   |  "|"  |
-            //                     |      |      |      |        |  |       |      |       |       |
+            // -----------------------------------------------------------------------------------------------
+            // |       | BT0 | BT1 | BT2 | BT3 | BT4 |                     |     |     |     |     |     |     |
+            // |  F1   | F2  | F3  | F4  | F5  | F6  |                     | F7  | F8  | F9  | F10 | F11 | F12 |
+            // |       |  !  |  @  |  #  |  $  |  {  |                     |  }  |  &  |  *  |  (  |  )  | #~  |
+            // |       |     |     |     |     |  [  |       |   |  F20   |  ]  |  -  |  +  |  [  |  ]  | \|  |
+            //                   |     |     |     |       |   |        |     |     |     |
+            // Encoders: left = volume, right = page up/down.
 
             bindings = <
-&trans            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &trans             &trans     &trans     &trans    &trans    &trans
-&kp F1            &kp F2        &kp F3        &kp F4        &kp F5        &kp F6                               &kp F7             &kp F8     &kp F9     &kp F10   &kp F11   &kp F12
-&trans            &kp EXCL      &kp AT        &kp HASH      &kp DOLLAR    &kp LEFT_BRACE                       &kp RIGHT_BRACE    &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp NON_US_HASH
-&ext_power EP_ON  &trans        &trans        &trans        &trans        &kp LEFT_BRACKET  &trans    &kp F20  &kp RIGHT_BRACKET  &kp MINUS  &kp PLUS   &kp LBRC  &kp RBRC  &kp PIPE2
-                                              &trans        &trans        &trans            &trans    &trans   &trans             &trans     &trans
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &trans             &trans     &trans     &trans    &trans    &trans
+&kp F1  &kp F2        &kp F3        &kp F4        &kp F5        &kp F6                               &kp F7             &kp F8     &kp F9     &kp F10   &kp F11   &kp F12
+&trans  &kp EXCL      &kp AT        &kp HASH      &kp DOLLAR    &kp LEFT_BRACE                       &kp RIGHT_BRACE    &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp NON_US_HASH
+&trans  &trans        &trans        &trans        &trans        &kp LEFT_BRACKET  &trans    &kp F20  &kp RIGHT_BRACKET  &kp MINUS  &kp PLUS   &kp LBRC  &kp RBRC  &kp PIPE2
+                                    &trans        &trans        &trans            &trans    &trans   &trans             &trans     &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
         adjust_layer {
-            // ----------------------------------------------------------------------------------------------------------------------------
-            // | BTCLR  |  BT1    |  BT2    |   BT3   |   BT4   |   BT5   |                  |      |      |       |      |       |       |
-            // | EXTPWR | RGB_HUD | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |      |      |       |      |       |       |
-            // |        | RGB_BRD | RGB_BRI |         |         |         |                  |      |      |       |      |       |       |
-            // |        |         |         |         |         |         | RGB_TOG | |      |      |      |       |      |       |       |
-            //                    |         |         |         |         |         | |      |      |      |       |      |
+            // Raise layer (hold RAISE).
+            // -----------------------------------------------------------------------------------------------
+            // | BTCLR | BT0 | BT1 | BT2 | BT3 | BT4 |                     |     |     |     |     |     |  =  |
+            // |       |     |     |     |     |     |                     |     |     |     |  /  | \|  |  +  |
+            // |       |     |     |     |     |     |                     |  ←  |  ↓  |  ↑  |  →  |     |     |
+            // |       |     |     |     |     |     |       |   |        |     |     | \|  |  /  |     | \|  |
+            //                   |     |     |     |       |   |        |     |     |     |
+            // Encoders: volume.
 
             bindings = <
-&bt BT_CLR  &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4                       &trans          &trans          &trans                &trans           &trans                &kp EQUAL
-&trans      &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &rgb_ug RGB_EFF                    &trans          &trans          &trans                &kp SLASH        &kp NON_US_BACKSLASH  &kp PLUS
-&trans      &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &trans           &trans           &trans                             &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW          &kp RIGHT_ARROW  &trans                &trans
-&trans      &trans           &trans           &trans           &trans           &trans           &trans    &trans  &trans          &trans          &kp NON_US_BACKSLASH  &kp SLASH        &trans                &kp PIPE2
-                                              &trans           &trans           &trans           &trans    &trans  &trans          &trans          &trans
+&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                       &trans          &trans          &trans                &trans           &trans                &kp EQUAL
+&trans      &trans        &trans        &trans        &trans        &trans                             &trans          &trans          &trans                &kp SLASH        &kp NON_US_BACKSLASH  &kp PLUS
+&trans      &trans        &trans        &trans        &trans        &trans                             &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW          &kp RIGHT_ARROW  &trans                &trans
+&trans      &trans        &trans        &trans        &trans        &trans        &trans    &trans     &trans          &trans          &kp NON_US_BACKSLASH  &kp SLASH        &trans                &kp PIPE2
+                                        &trans        &trans        &trans        &trans    &trans     &trans          &trans          &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
+        // Empty slots reserved for layers added in ZMK Studio.
         extra1 { status = "reserved"; };
-
         extra2 { status = "reserved"; };
-
         extra3 { status = "reserved"; };
-
         extra4 { status = "reserved"; };
-
         extra5 { status = "reserved"; };
     };
 };

@@ -6,7 +6,7 @@
 
 #include <dt-bindings/zmk/matrix_transform.h>
 #include "lily58-layouts.dtsi"
-#include <dt-bindings/led/led.h>
+
 / {
     chosen {
         zephyr,display = &oled;
@@ -69,7 +69,8 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5) RC(4,6) RC(3,6) RC(3,7) 
         triggers-per-rotation = <20>;
     };
 };
-// oled,I2c
+
+// OLED display on I2C (SDA = P0.17, SCL = P0.20)
 &pinctrl {
        i2c0_default: i2c0_default {
                group1 {
